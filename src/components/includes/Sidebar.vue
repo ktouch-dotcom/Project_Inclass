@@ -14,7 +14,7 @@
                     <img :src="emptyImage" class="img-circle elevation-2" alt="User Image">
                 </div>
                 <div class="info">
-                    <a href="#" class="d-block">Alexander Pierce</a>
+                    <router-link :to="{ name: 'Profile' }" class="d-block">{{ userStore.name }}</router-link>
                 </div>
             </div>
 
@@ -30,6 +30,22 @@
                             </p>
                         </RouterLink>
                     </li>
+
+                    <li class="nav-header">
+                        Academic Management
+                    </li>
+                    <li class="nav-item">
+                        <router-link :to="{ name: 'Students' }" active-class="active" class="nav-link">
+                            <i class="nav-icon fas fa-user-graduate"></i>
+                            <p>Students</p>
+                        </router-link>
+                    </li>
+                    <li class="nav-item">
+                        <router-link :to="{ name: 'Tests' }" active-class="active" class="nav-link">
+                            <i class="nav-icon fas fa-vial"></i>
+                            <p>Tests</p>
+                        </router-link>
+                    </li>
                 </ul>
             </nav>
             <!-- /.sidebar-menu -->
@@ -41,4 +57,6 @@
 <script setup>
 import logoImage from '@/assets/images/logoImago.webp';
 import emptyImage from '@/assets/images/emptyImage.png';
+import { useUserStore } from '@/stores/user';
+const userStore = useUserStore();
 </script>
