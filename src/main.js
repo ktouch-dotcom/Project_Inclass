@@ -1,6 +1,6 @@
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import 'admin-lte/dist/js/adminlte.min.js';
-
+import '@/functions/pdfmake.js'
 
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -9,10 +9,19 @@ import { useUserStore } from '@/stores/user';
 import { apiVerify } from '@/functions/api/auth';
 import { createPinia } from 'pinia'
 import axios from 'axios';
+import { VueDatePicker } from '@vuepic/vue-datepicker';
+import VueMultiSelect from 'vue-multiselect';
+import VueApexChart from 'vue3-apexcharts';
 
 const pinia = createPinia();
 
-createApp(App).use(router).use(pinia).mount('#app');
+const app = createApp(App);
+app.use(router);
+app.use(pinia);
+app.component('VueDatePicker', VueDatePicker);
+app.component('VueMultiSelect', VueMultiSelect);
+app.component('VueApexChart', VueApexChart);
+app.mount('#app');
 
 const userStore = useUserStore();
 
